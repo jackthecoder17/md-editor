@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0a0a0a;
+  --foreground: #f2f2f4;
 }
 
 @theme inline {
@@ -12,15 +12,136 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ---- Raw-pane syntax highlighting tokens ---- */
+.tok-heading {
+  color: #7dd3fc;
+  font-weight: 600;
+}
+.tok-bold {
+  color: #fbbf24;
+  font-weight: 600;
+}
+.tok-italic {
+  color: #c4b5fd;
+  font-style: italic;
+}
+.tok-strike {
+  color: #71717a;
+  text-decoration: line-through;
+}
+.tok-code {
+  color: #6ee7b7;
+}
+.tok-link {
+  color: #7dd3fc;
+  text-decoration: underline;
+  text-decoration-color: rgba(125, 211, 252, 0.4);
+}
+.tok-quote {
+  color: #a1a1aa;
+  font-style: italic;
+}
+.tok-marker {
+  color: #52525b;
+}
+.tok-fence-marker {
+  color: #52525b;
+}
+.tok-fence {
+  color: #a1a1aa;
+}
+
+/* ---- Rendered markdown preview typography ---- */
+.markdown-preview h1,
+.markdown-preview h2,
+.markdown-preview h3,
+.markdown-preview h4,
+.markdown-preview h5,
+.markdown-preview h6 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #fafafa;
+  margin-top: 1.4em;
+  margin-bottom: 0.5em;
+}
+.markdown-preview h1 { font-size: 1.6em; }
+.markdown-preview h2 { font-size: 1.35em; }
+.markdown-preview h3 { font-size: 1.15em; }
+.markdown-preview h1:first-child,
+.markdown-preview h2:first-child {
+  margin-top: 0;
+}
+
+.markdown-preview p {
+  margin: 0.75em 0;
+  line-height: 1.7;
+  color: #d4d4d8;
+}
+
+.markdown-preview strong { color: #fafafa; }
+.markdown-preview em { color: #e4e4e7; }
+
+.markdown-preview code {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  padding: 0.15em 0.4em;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.88em;
+  color: #6ee7b7;
+}
+
+.markdown-preview pre {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  margin: 1em 0;
+}
+.markdown-preview pre code {
+  background: none;
+  padding: 0;
+  color: #d4d4d8;
+}
+
+.markdown-preview a {
+  color: #7dd3fc;
+  text-decoration: underline;
+  text-decoration-color: rgba(125, 211, 252, 0.35);
+}
+
+.markdown-preview blockquote {
+  border-left: 3px solid rgba(125, 211, 252, 0.4);
+  padding-left: 1em;
+  margin: 1em 0;
+  color: #a1a1aa;
+}
+.markdown-preview blockquote p { margin: 0; }
+
+.markdown-preview ul,
+.markdown-preview ol {
+  margin: 0.75em 0;
+  padding-left: 1.5em;
+  color: #d4d4d8;
+}
+/* Tailwind's Preflight resets list-style to none on every ul/ol — put
+   real markers back for rendered markdown content specifically. */
+.markdown-preview ul { list-style-type: disc; }
+.markdown-preview ol { list-style-type: decimal; }
+.markdown-preview li { margin: 0.3em 0; }
+
+.markdown-preview hr {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  margin: 1.5em 0;
+}
+
+.markdown-preview img {
+  max-width: 100%;
+  border-radius: 8px;
 }
